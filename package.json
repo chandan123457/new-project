@@ -1,0 +1,61 @@
+{
+  "name": "pragya-serial-number-generator",
+  "version": "1.0.9",
+  "main": "main.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "electron-builder build --win --publish never"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "electron-updater": "^6.1.7",
+    "express": "^4.21.2",
+    "jsbarcode": "^3.11.6",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.pragya.serialnumbergenerator",
+    "productName": "Pragya Serial Number Generator",
+    "asar": true,
+    "asarUnpack": ["node_modules/electron-updater/**/*"],
+    "files": [
+      "**/*",
+      "node_modules/**/*",
+      ".env",
+      "assets/**/*",
+      "assets/icon.ico"
+    ],
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": ["**/*"]
+      }
+    ],
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": {"provider": "github", "owner": "chandan123457", "repo": "cut"}
+  }
+}
